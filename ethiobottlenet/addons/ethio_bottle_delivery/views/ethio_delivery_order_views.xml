@@ -105,6 +105,9 @@
                 <field name="sale_order_id"/>
                 <field name="vehicle_id"/>
                 <field name="driver_id"/>
+                <filter string="My Deliveries"
+                        name="my_deliveries"
+                        domain="[('driver_id.user_ids', 'in', [uid])]"/>
                 <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
                 <filter string="Assigned" name="assigned" domain="[('state','=','assigned')]"/>
                 <filter string="In Transit" name="in_transit" domain="[('state','=','in_transit')]"/>
