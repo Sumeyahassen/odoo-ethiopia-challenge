@@ -18,6 +18,7 @@
     'views/dashboard_views.xml',
     'views/sale_order_views.xml',
     'views/menu.xml',
+    'views/driver_views.xml',
     'reports/delivery_note_report.xml',
 ],
     'installable': True,

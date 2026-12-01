@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- My Deliveries (for driver linked to a user) -->
+    <record id="action_ethio_my_deliveries" model="ir.actions.act_window">
+        <field name="name">My Deliveries</field>
+        <field name="res_model">ethio.delivery.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('driver_id.user_ids', 'in', [uid])]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Driver Board (Assigned + In Transit) -->
+    <record id="action_ethio_driver_board" model="ir.actions.act_window">
+        <field name="name">Driver Board</field>
+        <field name="res_model">ethio.delivery.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'in', ['assigned', 'in_transit'])]</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_ethio_my_deliveries"
+              name="My Deliveries"
+              parent="menu_ethio_bottle_operations"
+              action="action_ethio_my_deliveries"
+              sequence="15"/>
+
+    <menuitem id="menu_ethio_driver_board"
+              name="Driver Board"
+              parent="menu_ethio_bottle_operations"
+              action="action_ethio_driver_board"
+              sequence="16"/>
+
+</odoo>
