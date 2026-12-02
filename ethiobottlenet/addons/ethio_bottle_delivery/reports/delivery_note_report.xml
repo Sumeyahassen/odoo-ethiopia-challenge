@@ -1,112 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
 
-    <!-- Report Action -->
-    <record id="action_report_delivery_note" model="ir.actions.report">
-        <field name="name">Delivery Note</field>
-        <field name="model">ethio.delivery.order</field>
-        <field name="report_type">qweb-pdf</field>
-        <field name="report_name">ethio_bottle_delivery.report_delivery_note_document</field>
-        <field name="report_file">ethio_bottle_delivery.report_delivery_note_document</field>
-        <field name="print_report_name">'Delivery Note - %s' % (object.name)</field>
-        <field name="binding_model_id" ref="model_ethio_delivery_order"/>
-        <field name="binding_type">report</field>
-    </record>
+        <record id="action_report_delivery_note" model="ir.actions.report">
+            <field name="name">Delivery Note</field>
+            <field name="model">ethio.delivery.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">ethio_bottle_delivery.report_delivery_note_document</field>
+            <field name="report_file">ethio_bottle_delivery.report_delivery_note_document</field>
+            <field name="print_report_name">'Delivery Note - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_ethio_delivery_order"/>
+            <field name="binding_type">report</field>
+        </record>
 
-    <!-- Report Template -->
-    <template id="report_delivery_note_document">
-        <t t-call="web.html_container">
-            <t t-foreach="docs" t-as="doc">
-                <t t-call="web.external_layout">
-                    <div class="page">
+        <template id="report_delivery_note_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page">
 
-                        <h2>Delivery Note</h2>
-                        <p>
-                            <strong>Reference:</strong>
-                            <span t-field="doc.name"/>
-                        </p>
-
-                        <div class="row mt-3 mb-3">
-                            <div class="col-6">
-                                <strong>Customer / Shop</strong><br/>
-                                <span t-field="doc.partner_id"/><br/>
-                                <span t-field="doc.partner_address"/>
+                            <!-- Title -->
+                            <div class="text-center mb-3">
+                                <h2 style="margin-bottom: 0;">DELIVERY NOTE</h2>
+                                <div>
+                                    <strong>No:</strong>
+                                    <span t-field="o.name"/>
+                                </div>
                             </div>
-                            <div class="col-6">
-                                <strong>Factory:</strong>
-                                <span t-field="doc.factory_id"/><br/>
-                                <strong>Planned Date:</strong>
-                                <span t-field="doc.planned_date"/><br/>
-                                <strong>Status:</strong>
-                                <span t-field="doc.state"/><br/>
-                                <strong>Sales Order:</strong>
-                                <span t-field="doc.sale_order_id"/>
-                            </div>
-                        </div>
 
-                        <div class="row mb-3">
-                            <div class="col-6">
-                                <strong>Vehicle:</strong>
-                                <span t-field="doc.vehicle_id"/>
+                            <!-- Info boxes -->
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <table class="table table-sm table-borderless mb-0">
+                                        <tr>
+                                            <td width="35%"><strong>Customer</strong></td>
+                                            <td><span t-field="o.partner_id"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Address</strong></td>
+                                            <td><span t-esc="o.partner_address or ''"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Sales Order</strong></td>
+                                            <td><span t-field="o.sale_order_id"/></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-6">
+                                    <table class="table table-sm table-borderless mb-0">
+                                        <tr>
+                                            <td width="35%"><strong>Factory</strong></td>
+                                            <td><span t-field="o.factory_id"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Planned Date</strong></td>
+                                            <td><span t-field="o.planned_date"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Status</strong></td>
+                                            <td><span t-field="o.state"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Vehicle</strong></td>
+                                            <td><span t-field="o.vehicle_id"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Driver</strong></td>
+                                            <td><span t-field="o.driver_id"/></td>
+                                        </tr>
+                                    </table>
+                                </div>
                             </div>
-                            <div class="col-6">
-                                <strong>Driver:</strong>
-                                <span t-field="doc.driver_id"/>
-                            </div>
-                        </div>
 
-                        <table class="table table-sm table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>Product</th>
-                                    <th class="text-end">Qty</th>
-                                    <th class="text-end">Delivered Qty</th>
-                                    <th>Unit</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr t-foreach="doc.line_ids" t-as="line">
-                                    <td>
-                                        <span t-field="line.product_id"/>
-                                    </td>
-                                    <td class="text-end">
-                                        <span t-field="line.quantity"/>
-                                    </td>
-                                    <td class="text-end">
-                                        <span t-field="line.quantity_delivered"/>
-                                    </td>
-                                    <td>
-                                        <span t-field="line.uom_id"/>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                            <!-- Products -->
+                            <h5>Products</h5>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Product</th>
+                                        <th class="text-end">Ordered Qty</th>
+                                        <th class="text-end">Delivered Qty</th>
+                                        <th>Unit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="i" t-value="1"/>
+                                    <tr t-foreach="o.line_ids" t-as="line">
+                                        <td><t t-esc="i"/></td>
+                                        <td><span t-field="line.product_id"/></td>
+                                        <td class="text-end"><span t-field="line.quantity"/></td>
+                                        <td class="text-end"><span t-field="line.quantity_delivered"/></td>
+                                        <td><span t-field="line.uom_id"/></td>
+                                        <t t-set="i" t-value="i + 1"/>
+                                    </tr>
+                                </tbody>
+                            </table>
 
-                        <div class="row mt-4" t-if="doc.proof_note or doc.note">
-                            <div class="col-12">
+                            <!-- Notes -->
+                            <div class="mt-3" t-if="o.proof_note or o.note">
                                 <strong>Notes / Proof of Delivery</strong>
-                                <p t-field="doc.proof_note"/>
-                                <p t-field="doc.note"/>
+                                <p class="mb-1" t-field="o.proof_note"/>
+                                <p class="mb-0" t-field="o.note"/>
                             </div>
-                        </div>
 
-                        <div class="row mt-5">
-                            <div class="col-6">
-                                <strong>Driver Signature</strong>
-                                <br/><br/><br/>
-                                ______________________
+                            <!-- Signatures -->
+                            <div class="row mt-5">
+                                <div class="col-6 text-center">
+                                    <div style="border-top: 1px solid #000; width: 80%; margin: 40px auto 5px auto;"></div>
+                                    <strong>Driver Signature</strong>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <div style="border-top: 1px solid #000; width: 80%; margin: 40px auto 5px auto;"></div>
+                                    <strong>Receiver Signature</strong>
+                                </div>
                             </div>
-                            <div class="col-6">
-                                <strong>Receiver Signature</strong>
-                                <br/><br/><br/>
-                                ______________________
-                            </div>
-                        </div>
 
-                    </div>
+                            <div class="text-center mt-4">
+                                <small>Generated by EthioBottleNet</small>
+                            </div>
+
+                        </div>
+                    </t>
                 </t>
             </t>
-        </t>
-    </template>
+        </template>
 
+    </data>
 </odoo>
