@@ -1,0 +1,3 @@
+# Extra Python packages needed by Weyra addons (installed into the Docker image).
+# Add one per line with a pinned version, for example:
+# qrcode==7.4.2

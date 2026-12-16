@@ -1,0 +1,3 @@
+# Developer tools (not installed in the Docker image).
+pre-commit>=3.7
+ruff>=0.6
