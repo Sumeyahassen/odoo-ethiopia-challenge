@@ -1,0 +1,38 @@
+# Render Blueprint for the Weyra DEMO environment.
+# Deploys the Docker image (last stage of docker/Dockerfile) + a managed PostgreSQL.
+# Plans are examples: check current Render pricing and limits before you choose.
+databases:
+  - name: weyra-db
+    databaseName: weyra
+    user: weyra
+    plan: free            # Free databases expire. For a long-running demo choose a paid plan.
+
+services:
+  - type: web
+    name: weyra-demo
+    runtime: docker
+    dockerfilePath: ./docker/Dockerfile
+    dockerContext: .
+    branch: main
+    plan: standard        # Odoo needs about 1-2 GB RAM. "starter" (512 MB) may run out of memory.
+    healthCheckPath: /web/health
+    autoDeployTrigger: checksPass   # deploy only when GitHub CI is green
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: weyra-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: weyra-db, property: port }
+      - key: DB_USER
+        fromDatabase: { name: weyra-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: weyra-db, property: password }
+      - key: DB_NAME
+        fromDatabase: { name: weyra-db, property: database }
+      - key: ADMIN_PASSWD
+        generateValue: true
+      - key: INIT_MODULES
+        value: weyra_ethcal
+      - key: WITHOUT_DEMO
+        value: all
+      - key: UPDATE_MODULES
+        value: ""          # e.g. "weyra_base" to update modules on the next deploy

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Odoo / local runtime
+*.log
+filestore/
+.env
+odoo-data/
+backups/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
